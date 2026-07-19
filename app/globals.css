@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F2EEDD;
+  color: #20223A;
+}
+
+::selection {
+  background-color: #C9A227;
+  color: #1B2340;
+}
+
+/* Visible keyboard focus, kept consistent across the site */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bg-rivet {
+  background-image: radial-gradient(circle, rgba(20,24,29,0.35) 0%, rgba(20,24,29,0.35) 40%, transparent 41%);
+}
+
+@keyframes gauge-sweep {
+  0% {
+    transform: rotate(-100deg);
+  }
+  60% {
+    transform: rotate(85deg);
+  }
+  100% {
+    transform: rotate(78deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-\[gauge-sweep_1\.4s_ease-out_forwards\] {
+    animation: none;
+    transform: rotate(78deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
