@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 bg-navy text-cream border-b border-white/10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-16 sm:h-[4.75rem] items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <Image
               src="/images/FabecLogo.png"
@@ -31,11 +31,11 @@ export default function Header() {
               className="h-9 w-auto sm:h-10"
               priority
             />
-            <span className="hidden sm:flex flex-col leading-none">
+            <span className="hidden sm:flex flex-col leading-none min-w-0">
               <span className="font-display text-lg font-semibold tracking-wide text-cream">
                 FABEC
               </span>
-              <span className="font-mono text-[9px] tracking-widest2 text-cream/60 uppercase">
+              <span className="font-mono text-[9px] tracking-widest2 text-cream/60 uppercase whitespace-nowrap">
                 Hydraulics &amp; Supply Company Limited
               </span>
             </span>
@@ -72,7 +72,7 @@ export default function Header() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="md:hidden flex flex-col gap-1.5 p-3 -mr-3"
           >
             <span
               className={`block h-0.5 w-6 bg-cream transition-transform ${open ? "translate-y-2 rotate-45" : ""}`}
@@ -93,14 +93,14 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="font-display uppercase tracking-widest2 text-cream/80 hover:text-gold py-3 border-b border-white/5"
+                className="font-display uppercase tracking-widest2 text-cream/80 hover:text-gold py-4 text-base border-b border-white/5"
               >
                 {link.label}
               </Link>
             ))}
             <a
               href={`tel:${PHONE_TEL}`}
-              className="font-mono text-sm text-gold py-3"
+              className="font-mono text-sm text-gold py-4"
             >
               Call {PHONE_DISPLAY}
             </a>

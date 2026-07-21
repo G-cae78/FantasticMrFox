@@ -63,7 +63,7 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid md:grid-cols-2 gap-5">
         <div>
           <label htmlFor="name" className="block font-mono text-xs uppercase tracking-widest2 text-ink/70 mb-2">
             Name
@@ -73,7 +73,7 @@ export default function ContactForm() {
             name="name"
             type="text"
             required
-            className="w-full border border-ink/20 bg-cream px-4 py-3 text-ink focus:border-gold outline-none"
+            className="w-full min-h-12 border border-ink/20 bg-cream px-4 py-3.5 text-ink focus:border-gold outline-none"
           />
         </div>
         <div>
@@ -84,12 +84,12 @@ export default function ContactForm() {
             id="company"
             name="company"
             type="text"
-            className="w-full border border-ink/20 bg-cream px-4 py-3 text-ink focus:border-gold outline-none"
+            className="w-full min-h-12 border border-ink/20 bg-cream px-4 py-3.5 text-ink focus:border-gold outline-none"
           />
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-5">
+      <div className="grid md:grid-cols-2 gap-5">
         <div>
           <label htmlFor="email" className="block font-mono text-xs uppercase tracking-widest2 text-ink/70 mb-2">
             Email
@@ -99,7 +99,7 @@ export default function ContactForm() {
             name="email"
             type="email"
             required
-            className="w-full border border-ink/20 bg-cream px-4 py-3 text-ink focus:border-gold outline-none"
+            className="w-full min-h-12 border border-ink/20 bg-cream px-4 py-3.5 text-ink focus:border-gold outline-none"
           />
         </div>
         <div>
@@ -110,7 +110,7 @@ export default function ContactForm() {
             id="phone"
             name="phone"
             type="tel"
-            className="w-full border border-ink/20 bg-cream px-4 py-3 text-ink focus:border-gold outline-none"
+            className="w-full min-h-12 border border-ink/20 bg-cream px-4 py-3.5 text-ink focus:border-gold outline-none"
           />
         </div>
       </div>
@@ -125,7 +125,7 @@ export default function ContactForm() {
           rows={5}
           required
           placeholder="Hose size, pressure rating, fittings, quantity, timeline..."
-          className="w-full border border-ink/20 bg-cream px-4 py-3 text-ink focus:border-gold outline-none resize-none"
+          className="w-full border border-ink/20 bg-cream px-4 py-3.5 text-ink focus:border-gold outline-none resize-none"
         />
       </div>
 
@@ -137,7 +137,7 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
+        className="w-full sm:w-auto bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
       >
         Send Message
       </button>

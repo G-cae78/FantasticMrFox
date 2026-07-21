@@ -95,7 +95,7 @@ export default function ServicesPage() {
           <p className="font-mono text-xs tracking-widest2 uppercase text-gold mb-4">
             Services
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold max-w-2xl leading-tight">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold max-w-2xl leading-[1.02] sm:leading-tight">
             Hoses, Fittings and Certified Testing Under One Roof.
           </h1>
           <p className="mt-6 text-cream/75 max-w-xl leading-relaxed">
@@ -140,7 +140,7 @@ export default function ServicesPage() {
           <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-12">
             From inquiry to a tested assembly.
           </h2>
-          <div className="grid sm:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-4 gap-8">
             {PROCESS.map((p, i) => (
               <div key={p.step} className="relative">
                 <div className="font-mono text-gold text-2xl mb-3">{p.step}</div>
@@ -165,7 +165,7 @@ export default function ServicesPage() {
               Wherever hydraulic pressure does the work.
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { src: "/images/FabecOilAndGas.jpg", alt: "Oil and gas industry operations", label: "Oil & Gas" },
               { src: "/images/FabecConstruction.jpg", alt: "Construction industry operations", label: "Construction" },
@@ -191,13 +191,13 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-cream2">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink text-center sm:text-left">
             Ready to spec out a job?
           </h2>
           <Link
             href="/contact"
-            className="bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto text-center bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
           >
             Request a Quote
           </Link>

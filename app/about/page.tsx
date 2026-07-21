@@ -29,7 +29,7 @@ export default function AboutPage() {
           <p className="font-mono text-xs tracking-widest2 uppercase text-gold mb-4">
             About Us
           </p>
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-none tracking-tight">
+          <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[0.95] tracking-tight max-w-[10ch] sm:max-w-none">
             ABOUT US
           </h1>
         </div>
@@ -77,13 +77,13 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-navy2 border-t border-white/10">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-cream text-center sm:text-left">
             Want to know more about what we can supply?
           </h2>
           <Link
             href="/services"
-            className="bg-gold hover:bg-goldmuted text-navy font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto text-center bg-gold hover:bg-goldmuted text-navy font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
           >
             View Services
           </Link>

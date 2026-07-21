@@ -69,7 +69,7 @@ export default function HomePage() {
             <p className="font-mono text-xs tracking-widest2 uppercase text-gold mb-4">
               Port Harcourt, Rivers State, Nigeria
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight max-w-[12ch] sm:max-w-none">
               Hydraulic hose built for the field, not the shelf.
             </h1>
             <p className="mt-6 text-base sm:text-lg text-cream/80 max-w-xl leading-relaxed">
@@ -78,16 +78,16 @@ export default function HomePage() {
               pressure-tested before it goes out the door. Over 25 years of
               hands-on experience behind every job.
             </p>
-            <div className="mt-9 flex flex-wrap gap-4">
+            <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="bg-gold hover:bg-goldmuted text-navy font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
+                className="w-full sm:w-auto text-center bg-gold hover:bg-goldmuted text-navy font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
               >
                 Request a Quote
               </Link>
               <Link
                 href="/services"
-                className="border border-cream/40 hover:border-gold hover:text-gold font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
+                className="w-full sm:w-auto text-center border border-cream/40 hover:border-gold hover:text-gold font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
               >
                 View Services
               </Link>
@@ -119,7 +119,7 @@ export default function HomePage() {
               Four things, done properly.
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid md:grid-cols-2 gap-5">
             {SERVICES.map((s) => (
               <SpecPlate key={s.title} eyebrow={s.eyebrow} title={s.title}>
                 {s.body}
@@ -148,7 +148,7 @@ export default function HomePage() {
               Fittings, on the shelf and ready to go.
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { src: "/images/FabecFittings2.jpg", alt: "A crate of hose ferrules ready for assembly" },
               { src: "/images/FabecFittings3.jpg", alt: "Hammer union fittings crated and ready for dispatch" },
@@ -190,13 +190,13 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="bg-cream2">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink text-center sm:text-left">
             Need hose, fittings, or a pressure test scheduled?
           </h2>
           <Link
             href="/contact"
-            className="bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
+            className="w-full sm:w-auto text-center bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors whitespace-nowrap"
           >
             Talk to Us
           </Link>

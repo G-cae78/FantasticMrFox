@@ -33,8 +33,8 @@ export default function ContactPage() {
           <p className="font-mono text-xs tracking-widest2 uppercase text-gold mb-4">
             Contact
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-semibold max-w-2xl leading-tight">
-            Tell us what you need, we'll get back to you fast.
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold max-w-2xl leading-[1.02] sm:leading-tight">
+            Tell us what you need.
           </h1>
         </div>
       </section>
