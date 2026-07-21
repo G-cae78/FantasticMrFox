@@ -15,10 +15,13 @@ type ImageCarouselProps = {
 };
 
 /**
- * Auto-advancing image carousel. Stacks every image absolutely and
- * crossfades between them on a timer, no external carousel library
- * needed. Respects prefers-reduced-motion via the global transition
- * override in globals.css.
+ * Auto-advancing, swipeable image carousel. Positions are computed from
+ * the container's *measured pixel width* rather than CSS percentages —
+ * percentage-based transforms on a multi-slide flex track are resolved
+ * against different reference boxes depending on how width is set, which
+ * is what let a sliver of the neighboring slide show at the edge. Each
+ * slide is also individually clipped so a scaled/zoomed image (see
+ * imageClassName) can never bleed into its neighbor.
  */
 export default function ImageCarousel({
   images,
@@ -31,9 +34,24 @@ export default function ImageCarousel({
   const [index, setIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [width, setWidth] = useState(0);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const dragStartRef = useRef<number | null>(null);
   const activePointerIdRef = useRef<number | null>(null);
+
+  // Measure the container's real pixel width, and keep it in sync on resize.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w) setWidth(w);
+    });
+    observer.observe(el);
+    setWidth(el.getBoundingClientRect().width);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (images.length <= 1 || isDragging) return;
@@ -44,9 +62,7 @@ export default function ImageCarousel({
   }, [images.length, interval, isDragging]);
 
   useEffect(() => {
-    if (index >= images.length) {
-      setIndex(0);
-    }
+    if (index >= images.length) setIndex(0);
   }, [index, images.length]);
 
   function finishDrag() {
@@ -67,7 +83,6 @@ export default function ImageCarousel({
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
     if (images.length <= 1) return;
-
     dragStartRef.current = event.clientX;
     activePointerIdRef.current = event.pointerId;
     setIsDragging(true);
@@ -76,7 +91,6 @@ export default function ImageCarousel({
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
     if (!isDragging || dragStartRef.current === null) return;
     if (activePointerIdRef.current !== event.pointerId) return;
-
     setDragOffset(event.clientX - dragStartRef.current);
   }
 
@@ -87,12 +101,14 @@ export default function ImageCarousel({
 
   function handlePointerCancel(event: React.PointerEvent<HTMLDivElement>) {
     if (activePointerIdRef.current !== event.pointerId) return;
-
     dragStartRef.current = null;
     activePointerIdRef.current = null;
     setDragOffset(0);
     setIsDragging(false);
   }
+
+  // Pixel-exact offset: -index slides over, in real px, plus live drag delta.
+  const offsetPx = -index * width + dragOffset;
 
   return (
     <div
@@ -105,13 +121,19 @@ export default function ImageCarousel({
       onPointerLeave={handlePointerCancel}
     >
       <div
-        className={`flex h-full w-full ${isDragging ? "transition-none" : "transition-transform duration-500 ease-out"}`}
+        className={`flex h-full ${isDragging ? "transition-none" : "transition-transform duration-500 ease-out"}`}
         style={{
-          transform: `translateX(calc(${-index * 100}% + ${dragOffset}px))`,
+          width: width ? `${width * images.length}px` : "100%",
+          transform: `translate3d(${offsetPx}px, 0, 0)`,
         }}
       >
         {images.map((img, i) => (
-          <div key={img.src} className="relative h-full w-full shrink-0" aria-hidden={i !== index}>
+          <div
+            key={img.src}
+            className="relative h-full shrink-0 grow-0 overflow-hidden"
+            style={{ width: width ? `${width}px` : "100%" }}
+            aria-hidden={i !== index}
+          >
             <Image
               src={img.src}
               alt={img.alt}
