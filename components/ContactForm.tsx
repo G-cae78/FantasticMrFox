@@ -2,28 +2,47 @@
 
 import { useState, FormEvent } from "react";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "success" | "error";
+
+const CONTACT_TO_EMAIL = "fabechydraulics@gmail.com";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
+
     const form = e.currentTarget;
     const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const company = String(data.get("company") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    if (!name || !email || !message) {
+      setStatus("error");
+      return;
+    }
+
+    const subject = `New enquiry from ${name}${company ? `, ${company}` : ""}`;
+    const body = [
+      "Enquiry source: Fabec Hydraulics website",
+      "",
+      `Name: ${name}`,
+      `Company: ${company || "N/A"}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "N/A"}`,
+      "",
+      message,
+    ].join("\n");
+
+    const mailtoUrl = `mailto:${CONTACT_TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        body: data,
-      });
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
+      window.location.href = mailtoUrl;
+      setStatus("success");
+      form.reset();
     } catch {
       setStatus("error");
     }
@@ -33,10 +52,10 @@ export default function ContactForm() {
     return (
       <div className="border border-ink/15 bg-cream2 p-8">
         <h3 className="font-display text-xl font-semibold text-ink mb-2">
-          Message sent.
+          Email draft opened.
         </h3>
         <p className="text-ink/70">
-          Thanks for reaching out. We will get back to you shortly.
+          We opened your default email app with your message pre-filled and ready to send.
         </p>
       </div>
     );
@@ -112,16 +131,15 @@ export default function ContactForm() {
 
       {status === "error" && (
         <p className="text-rust text-sm">
-          Something went wrong sending that. Try again, or call us directly.
+          We could not open your email app. Please try again, or call us directly.
         </p>
       )}
 
       <button
         type="submit"
-        disabled={status === "submitting"}
-        className="bg-ink hover:bg-navy disabled:opacity-60 text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
+        className="bg-ink hover:bg-navy text-cream font-display uppercase tracking-widest2 text-sm px-7 py-3.5 transition-colors"
       >
-        {status === "submitting" ? "Sending..." : "Send Message"}
+        Send Message
       </button>
     </form>
   );

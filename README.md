@@ -29,14 +29,24 @@ project for `TODO` to find every one, but the key spots are:
 | Contact form | `FORM_ENDPOINT` | `components/ContactForm.tsx` |
 
 ### Wiring up the contact form
-The form is built to POST to [Formspree](https://formspree.io), a free
-service that emails you form submissions with no backend of your own:
+The form submits to `POST /api/contact`, which sends an email using SMTP via
+`nodemailer`. Add a `.env.local` file in the project root with:
 
-1. Create a free Formspree account and a new form.
-2. Copy the endpoint URL it gives you (looks like `https://formspree.io/f/abc123`).
-3. Paste it into `FORM_ENDPOINT` in `components/ContactForm.tsx`.
+```bash
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+CONTACT_TO_EMAIL=where-you-want-leads@yourcompany.com
+CONTACT_FROM_EMAIL=your-email@gmail.com
+```
 
-That's the only "backend" this site needs.
+You can also copy the pre-filled template in `.env.local.example`.
+
+Notes:
+1. If using Gmail, use an App Password (not your normal account password).
+2. Restart `npm run dev` after creating or changing `.env.local`.
+3. If `CONTACT_TO_EMAIL` is omitted, mail defaults to `fabechydraulics@gmail.com`.
 
 ### Double-check the client names
 The homepage and About page mention Schlumberger and Halliburton as

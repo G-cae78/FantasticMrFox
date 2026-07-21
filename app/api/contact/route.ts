@@ -1,3 +1,4 @@
+// @ts-ignore nodemailer currently resolves without shipped type declarations in this setup.
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
@@ -8,9 +9,18 @@ const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASS = process.env.SMTP_PASS;
 
+function getMissingSmtpConfig() {
+  const missing: string[] = [];
+  if (!SMTP_HOST) missing.push("SMTP_HOST");
+  if (!SMTP_USER) missing.push("SMTP_USER");
+  if (!SMTP_PASS) missing.push("SMTP_PASS");
+  return missing;
+}
+
 function createTransport() {
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    throw new Error("SMTP configuration is missing.");
+  const missing = getMissingSmtpConfig();
+  if (missing.length > 0) {
+    throw new Error(`SMTP configuration is missing: ${missing.join(", ")}`);
   }
 
   return nodemailer.createTransport({
@@ -26,6 +36,16 @@ function createTransport() {
 
 export async function POST(request: Request) {
   try {
+    const missing = getMissingSmtpConfig();
+    if (missing.length > 0) {
+      return NextResponse.json(
+        {
+          error: `Contact form is not configured yet. Missing: ${missing.join(", ")}.`,
+        },
+        { status: 503 },
+      );
+    }
+
     const formData = await request.formData();
     const name = String(formData.get("name") || "").trim();
     const company = String(formData.get("company") || "").trim();
@@ -57,7 +77,11 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Failed to send message." }, { status: 500 });
+  } catch (error) {
+    console.error("Contact form submission failed:", error);
+    return NextResponse.json(
+      { error: "Failed to send message. Please try again shortly." },
+      { status: 500 },
+    );
   }
 }
